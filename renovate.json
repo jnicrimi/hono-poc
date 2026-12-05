@@ -48,6 +48,17 @@
       "matchStrings": ["yamllint==(?<currentValue>[\\d.]+)"],
       "depNameTemplate": "yamllint",
       "datasourceTemplate": "pypi"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^apps/api/src/shared/db/test-support/integration-global-setup\\.ts$/"
+      ],
+      "matchStrings": [
+        "PostgreSqlContainer\\(\"postgres:(?<currentValue>[^\"]+)\"\\)"
+      ],
+      "depNameTemplate": "postgres",
+      "datasourceTemplate": "docker"
     }
   ],
   "vulnerabilityAlerts": {
