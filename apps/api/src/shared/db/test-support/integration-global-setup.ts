@@ -16,7 +16,7 @@ declare module "vitest" {
 let container: StartedPostgreSqlContainer | undefined
 
 export async function setup({ provide }: TestProject) {
-  container = await new PostgreSqlContainer("postgres:18-alpine").start()
+  container = await new PostgreSqlContainer("postgres:19-alpine").start()
 
   const databaseUrl = container.getConnectionUri()
   const sql = postgres(databaseUrl, { max: 1, onnotice: () => {} })
