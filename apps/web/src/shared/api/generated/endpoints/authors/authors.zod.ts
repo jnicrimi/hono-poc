@@ -10,12 +10,13 @@ import * as zod from 'zod';
 /**
  * @summary 著者を作成
  */
+export const createAuthorBodyNameMin = 1;
 export const createAuthorBodyNameMax = 100;
 
 
 
 export const CreateAuthorBody = zod.object({
-  "name": zod.string().min(1).max(createAuthorBodyNameMax).describe('著者名')
+  "name": zod.string().min(createAuthorBodyNameMin).max(createAuthorBodyNameMax).describe('著者名')
 })
 
 export const CreateAuthorResponse = zod.object({
@@ -28,15 +29,17 @@ export const CreateAuthorResponse = zod.object({
  * @summary 著者一覧を取得
  */
 export const listAuthorsQueryPageDefault = 1;
+export const listAuthorsQueryPageMin = 1;
 
 export const listAuthorsQueryPerPageDefault = 10;
+export const listAuthorsQueryPerPageMin = 1;
 export const listAuthorsQueryPerPageMax = 100;
 
 
 
 export const ListAuthorsQueryParams = zod.object({
-  "page": zod.int().min(1).default(listAuthorsQueryPageDefault).describe('ページ番号'),
-  "perPage": zod.int().min(1).max(listAuthorsQueryPerPageMax).default(listAuthorsQueryPerPageDefault).describe('1 ページあたりの件数')
+  "page": zod.int().min(listAuthorsQueryPageMin).default(listAuthorsQueryPageDefault).describe('ページ番号'),
+  "perPage": zod.int().min(listAuthorsQueryPerPageMin).max(listAuthorsQueryPerPageMax).default(listAuthorsQueryPerPageDefault).describe('1 ページあたりの件数')
 })
 
 export const ListAuthorsResponse = zod.object({
@@ -73,6 +76,7 @@ export const UpdateAuthorParams = zod.object({
   "id": zod.uuid().describe('著者ID')
 })
 
+export const updateAuthorBodyNameMin = 1;
 export const updateAuthorBodyNameMax = 100;
 
 export const updateAuthorBodyVersionMin = 0;
@@ -80,7 +84,7 @@ export const updateAuthorBodyVersionMin = 0;
 
 
 export const UpdateAuthorBody = zod.object({
-  "name": zod.string().min(1).max(updateAuthorBodyNameMax).describe('著者名'),
+  "name": zod.string().min(updateAuthorBodyNameMin).max(updateAuthorBodyNameMax).describe('著者名'),
   "version": zod.int().min(updateAuthorBodyVersionMin).describe('バージョン')
 })
 
