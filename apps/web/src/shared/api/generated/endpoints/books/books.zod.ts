@@ -10,15 +10,17 @@ import * as zod from 'zod';
 /**
  * @summary 書籍を作成
  */
+export const createBookBodyTitleMin = 1;
 export const createBookBodyTitleMax = 200;
 
+export const createBookBodyAuthorIdsMin = 1;
 export const createBookBodyAuthorIdsMax = 10;
 
 
 
 export const CreateBookBody = zod.object({
-  "title": zod.string().min(1).max(createBookBodyTitleMax).describe('書籍タイトル'),
-  "authorIds": zod.array(zod.uuid()).min(1).max(createBookBodyAuthorIdsMax).describe('著者IDの一覧')
+  "title": zod.string().min(createBookBodyTitleMin).max(createBookBodyTitleMax).describe('書籍タイトル'),
+  "authorIds": zod.array(zod.uuid()).min(createBookBodyAuthorIdsMin).max(createBookBodyAuthorIdsMax).describe('著者IDの一覧')
 })
 
 export const CreateBookResponse = zod.object({
@@ -35,15 +37,17 @@ export const CreateBookResponse = zod.object({
  * @summary 書籍一覧を取得
  */
 export const listBooksQueryPageDefault = 1;
+export const listBooksQueryPageMin = 1;
 
 export const listBooksQueryPerPageDefault = 10;
+export const listBooksQueryPerPageMin = 1;
 export const listBooksQueryPerPageMax = 100;
 
 
 
 export const ListBooksQueryParams = zod.object({
-  "page": zod.int().min(1).default(listBooksQueryPageDefault).describe('ページ番号'),
-  "perPage": zod.int().min(1).max(listBooksQueryPerPageMax).default(listBooksQueryPerPageDefault).describe('1 ページあたりの件数')
+  "page": zod.int().min(listBooksQueryPageMin).default(listBooksQueryPageDefault).describe('ページ番号'),
+  "perPage": zod.int().min(listBooksQueryPerPageMin).max(listBooksQueryPerPageMax).default(listBooksQueryPerPageDefault).describe('1 ページあたりの件数')
 })
 
 export const ListBooksResponse = zod.object({
@@ -88,8 +92,10 @@ export const UpdateBookParams = zod.object({
   "id": zod.uuid().describe('書籍ID')
 })
 
+export const updateBookBodyTitleMin = 1;
 export const updateBookBodyTitleMax = 200;
 
+export const updateBookBodyAuthorIdsMin = 1;
 export const updateBookBodyAuthorIdsMax = 10;
 
 export const updateBookBodyVersionMin = 0;
@@ -97,8 +103,8 @@ export const updateBookBodyVersionMin = 0;
 
 
 export const UpdateBookBody = zod.object({
-  "title": zod.string().min(1).max(updateBookBodyTitleMax).describe('書籍タイトル'),
-  "authorIds": zod.array(zod.uuid()).min(1).max(updateBookBodyAuthorIdsMax).describe('著者IDの一覧'),
+  "title": zod.string().min(updateBookBodyTitleMin).max(updateBookBodyTitleMax).describe('書籍タイトル'),
+  "authorIds": zod.array(zod.uuid()).min(updateBookBodyAuthorIdsMin).max(updateBookBodyAuthorIdsMax).describe('著者IDの一覧'),
   "version": zod.int().min(updateBookBodyVersionMin).describe('バージョン')
 })
 
