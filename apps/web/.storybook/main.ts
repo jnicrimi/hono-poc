@@ -6,6 +6,7 @@ const config: StorybookConfig = {
   addons: ["@storybook/addon-docs", "@storybook/addon-a11y"],
   features: {
     sidebarOnboardingChecklist: false,
+    docgenServer: false,
   },
 }
 

@@ -54,6 +54,7 @@
     "jsdom": "31.0.1",
     "msw": "3.0.10",
     "orval": "8.52.0",
+    "react-docgen": "8.0.5",
     "shadcn": "4.24.1",
     "storybook": "11.0.2",
     "tailwindcss": "4.3.5",
