@@ -32,7 +32,7 @@
   },
   "devDependencies": {
     "@hono-poc/typescript-config": "workspace:*",
-    "@testcontainers/postgresql": "12.2.2",
+    "@testcontainers/postgresql": "12.2.3",
     "@types/node": "26.6.12",
     "@vitest/coverage-v8": "5.1.2",
     "dependency-cruiser": "18.9.1",
