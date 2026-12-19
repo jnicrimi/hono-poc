@@ -184,9 +184,10 @@ export const listAuthors = async (params?: ListAuthorsParams, options?: Paramete
 
 
 export const getListAuthorsQueryKey = (params?: ListAuthorsParams,) => {
-    return [
+    const queryKey = [
     `/authors`, ...(params ? [params] : [])
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof listAuthors>>, ErrorType<ErrorResponse>>;
     }
 
 
@@ -205,7 +206,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listAuthors>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listAuthors>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listAuthors>>, TError> }
 }
 
 export type ListAuthorsQueryResult = NonNullable<Awaited<ReturnType<typeof listAuthors>>>
@@ -222,7 +223,7 @@ export function useListAuthors<TData = Awaited<ReturnType<typeof listAuthors>>, 
         > , 'initialData'
       >, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listAuthors>>, TError> }
 /** @summary 著者一覧を取得 */
 export function useListAuthors<TData = Awaited<ReturnType<typeof listAuthors>>, TError = ErrorType<ErrorResponse>>(
  params?: ListAuthorsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAuthors>>, TError, TData>> & Pick<
@@ -233,21 +234,21 @@ export function useListAuthors<TData = Awaited<ReturnType<typeof listAuthors>>, 
         > , 'initialData'
       >, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listAuthors>>, TError> }
 /** @summary 著者一覧を取得 */
 export function useListAuthors<TData = Awaited<ReturnType<typeof listAuthors>>, TError = ErrorType<ErrorResponse>>(
  params?: ListAuthorsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAuthors>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listAuthors>>, TError> }
 /** @summary 著者一覧を取得 */
 export function useListAuthors<TData = Awaited<ReturnType<typeof listAuthors>>, TError = ErrorType<ErrorResponse>>(
  params?: ListAuthorsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAuthors>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listAuthors>>, TError> } {
 
   const queryOptions = getListAuthorsQueryOptions(params,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listAuthors>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -272,7 +273,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  queryOptionsBuilder({ queryKey, ...queryOptions, queryFn: queryOptions?.queryFn ?? queryFn}) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof listAuthors>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> } & { throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never } }
+   return  queryOptionsBuilder({ queryKey, ...queryOptions, queryFn: queryOptions?.queryFn ?? queryFn}) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof listAuthors>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listAuthors>>, TError> } & { throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never } }
 }
 
 export type ListAuthorsSuspenseQueryResult = NonNullable<Awaited<ReturnType<typeof listAuthors>>>
@@ -283,26 +284,26 @@ export type ListAuthorsSuspenseQueryError = ErrorType<ErrorResponse>
 export function useListAuthorsSuspense<TData = Awaited<ReturnType<typeof listAuthors>>, TError = ErrorType<ErrorResponse>>(
  params: undefined |  ListAuthorsParams, options: { query:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof listAuthors>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
-  ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listAuthors>>, TError> }
 /** @summary 著者一覧を取得 */
 export function useListAuthorsSuspense<TData = Awaited<ReturnType<typeof listAuthors>>, TError = ErrorType<ErrorResponse>>(
  params?: ListAuthorsParams, options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof listAuthors>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
-  ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listAuthors>>, TError> }
 /** @summary 著者一覧を取得 */
 export function useListAuthorsSuspense<TData = Awaited<ReturnType<typeof listAuthors>>, TError = ErrorType<ErrorResponse>>(
  params?: ListAuthorsParams, options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof listAuthors>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
-  ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listAuthors>>, TError> }
 /** @summary 著者一覧を取得 */
 export function useListAuthorsSuspense<TData = Awaited<ReturnType<typeof listAuthors>>, TError = ErrorType<ErrorResponse>>(
  params?: ListAuthorsParams, options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof listAuthors>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
- ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listAuthors>>, TError> } {
 
   const queryOptions = getListAuthorsSuspenseQueryOptions(params,options)
 
-  const query = useSuspenseQuery(queryOptions, queryClient) as  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useSuspenseQuery(queryOptions, queryClient) as  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listAuthors>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -339,9 +340,10 @@ export const showAuthor = async (id: string, options?: Parameters<typeof customF
 
 
 export const getShowAuthorQueryKey = (id: string,) => {
-    return [
+    const queryKey = [
     `/authors/${id}`
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof showAuthor>>, ErrorType<ErrorResponse>>;
     }
 
 
@@ -360,7 +362,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof showAuthor>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof showAuthor>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof showAuthor>>, TError> }
 }
 
 export type ShowAuthorQueryResult = NonNullable<Awaited<ReturnType<typeof showAuthor>>>
@@ -377,7 +379,7 @@ export function useShowAuthor<TData = Awaited<ReturnType<typeof showAuthor>>, TE
         > , 'initialData'
       >, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof showAuthor>>, TError> }
 /** @summary 著者を取得 */
 export function useShowAuthor<TData = Awaited<ReturnType<typeof showAuthor>>, TError = ErrorType<ErrorResponse>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof showAuthor>>, TError, TData>> & Pick<
@@ -388,21 +390,21 @@ export function useShowAuthor<TData = Awaited<ReturnType<typeof showAuthor>>, TE
         > , 'initialData'
       >, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof showAuthor>>, TError> }
 /** @summary 著者を取得 */
 export function useShowAuthor<TData = Awaited<ReturnType<typeof showAuthor>>, TError = ErrorType<ErrorResponse>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof showAuthor>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof showAuthor>>, TError> }
 /** @summary 著者を取得 */
 export function useShowAuthor<TData = Awaited<ReturnType<typeof showAuthor>>, TError = ErrorType<ErrorResponse>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof showAuthor>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof showAuthor>>, TError> } {
 
   const queryOptions = getShowAuthorQueryOptions(id,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof showAuthor>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -427,7 +429,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  queryOptionsBuilder({ queryKey, ...queryOptions, queryFn: queryOptions?.queryFn ?? queryFn}) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof showAuthor>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> } & { throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never } }
+   return  queryOptionsBuilder({ queryKey, ...queryOptions, queryFn: queryOptions?.queryFn ?? queryFn}) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof showAuthor>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof showAuthor>>, TError> } & { throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never } }
 }
 
 export type ShowAuthorSuspenseQueryResult = NonNullable<Awaited<ReturnType<typeof showAuthor>>>
@@ -438,26 +440,26 @@ export type ShowAuthorSuspenseQueryError = ErrorType<ErrorResponse>
 export function useShowAuthorSuspense<TData = Awaited<ReturnType<typeof showAuthor>>, TError = ErrorType<ErrorResponse>>(
  id: string, options: { query:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof showAuthor>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
-  ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof showAuthor>>, TError> }
 /** @summary 著者を取得 */
 export function useShowAuthorSuspense<TData = Awaited<ReturnType<typeof showAuthor>>, TError = ErrorType<ErrorResponse>>(
  id: string, options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof showAuthor>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
-  ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof showAuthor>>, TError> }
 /** @summary 著者を取得 */
 export function useShowAuthorSuspense<TData = Awaited<ReturnType<typeof showAuthor>>, TError = ErrorType<ErrorResponse>>(
  id: string, options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof showAuthor>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
-  ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof showAuthor>>, TError> }
 /** @summary 著者を取得 */
 export function useShowAuthorSuspense<TData = Awaited<ReturnType<typeof showAuthor>>, TError = ErrorType<ErrorResponse>>(
  id: string, options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof showAuthor>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
- ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof showAuthor>>, TError> } {
 
   const queryOptions = getShowAuthorSuspenseQueryOptions(id,options)
 
-  const query = useSuspenseQuery(queryOptions, queryClient) as  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useSuspenseQuery(queryOptions, queryClient) as  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof showAuthor>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
