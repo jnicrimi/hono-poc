@@ -1,8 +1,5 @@
 export type ErrorCategory =
-  | "VALIDATION"
-  | "BAD_REQUEST"
-  | "CONFLICT"
-  | "NOT_FOUND"
+  "VALIDATION" | "BAD_REQUEST" | "CONFLICT" | "NOT_FOUND"
 
 export abstract class AppError extends Error {
   abstract readonly category: ErrorCategory
