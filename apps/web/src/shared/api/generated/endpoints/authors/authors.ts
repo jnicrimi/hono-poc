@@ -323,6 +323,7 @@ export const getShowAuthorUrl = (id: string,) => {
 
 /**
  * @summary 著者を取得
+ * @param id 著者ID
  */
 export const showAuthor = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<Author> => {
 
@@ -369,7 +370,10 @@ export type ShowAuthorQueryResult = NonNullable<Awaited<ReturnType<typeof showAu
 export type ShowAuthorQueryError = ErrorType<ErrorResponse>
 
 
-/** @summary 著者を取得 */
+/**
+ * @summary 著者を取得
+ * @param id 著者ID
+ */
 export function useShowAuthor<TData = Awaited<ReturnType<typeof showAuthor>>, TError = ErrorType<ErrorResponse>>(
  id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof showAuthor>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -380,7 +384,10 @@ export function useShowAuthor<TData = Awaited<ReturnType<typeof showAuthor>>, TE
       >, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof showAuthor>>, TError> }
-/** @summary 著者を取得 */
+/**
+ * @summary 著者を取得
+ * @param id 著者ID
+ */
 export function useShowAuthor<TData = Awaited<ReturnType<typeof showAuthor>>, TError = ErrorType<ErrorResponse>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof showAuthor>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -391,12 +398,18 @@ export function useShowAuthor<TData = Awaited<ReturnType<typeof showAuthor>>, TE
       >, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof showAuthor>>, TError> }
-/** @summary 著者を取得 */
+/**
+ * @summary 著者を取得
+ * @param id 著者ID
+ */
 export function useShowAuthor<TData = Awaited<ReturnType<typeof showAuthor>>, TError = ErrorType<ErrorResponse>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof showAuthor>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof showAuthor>>, TError> }
-/** @summary 著者を取得 */
+/**
+ * @summary 著者を取得
+ * @param id 著者ID
+ */
 export function useShowAuthor<TData = Awaited<ReturnType<typeof showAuthor>>, TError = ErrorType<ErrorResponse>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof showAuthor>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
@@ -436,22 +449,34 @@ export type ShowAuthorSuspenseQueryResult = NonNullable<Awaited<ReturnType<typeo
 export type ShowAuthorSuspenseQueryError = ErrorType<ErrorResponse>
 
 
-/** @summary 著者を取得 */
+/**
+ * @summary 著者を取得
+ * @param id 著者ID
+ */
 export function useShowAuthorSuspense<TData = Awaited<ReturnType<typeof showAuthor>>, TError = ErrorType<ErrorResponse>>(
  id: string, options: { query:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof showAuthor>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof showAuthor>>, TError> }
-/** @summary 著者を取得 */
+/**
+ * @summary 著者を取得
+ * @param id 著者ID
+ */
 export function useShowAuthorSuspense<TData = Awaited<ReturnType<typeof showAuthor>>, TError = ErrorType<ErrorResponse>>(
  id: string, options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof showAuthor>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof showAuthor>>, TError> }
-/** @summary 著者を取得 */
+/**
+ * @summary 著者を取得
+ * @param id 著者ID
+ */
 export function useShowAuthorSuspense<TData = Awaited<ReturnType<typeof showAuthor>>, TError = ErrorType<ErrorResponse>>(
  id: string, options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof showAuthor>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof showAuthor>>, TError> }
-/** @summary 著者を取得 */
+/**
+ * @summary 著者を取得
+ * @param id 著者ID
+ */
 export function useShowAuthorSuspense<TData = Awaited<ReturnType<typeof showAuthor>>, TError = ErrorType<ErrorResponse>>(
  id: string, options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof showAuthor>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
@@ -479,6 +504,7 @@ export const getUpdateAuthorUrl = (id: string,) => {
 
 /**
  * @summary 著者を更新
+ * @param id 著者ID
  */
 export const updateAuthor = async (id: string,
     updateAuthorBody: UpdateAuthorBody, options?: Parameters<typeof customFetch>[1]): Promise<Author> => {
@@ -528,7 +554,9 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type UpdateAuthorMutationResult = NonNullable<Awaited<ReturnType<typeof updateAuthor>>>
     export type UpdateAuthorMutationBody = UpdateAuthorBody
     export type UpdateAuthorMutationError = ErrorType<ErrorResponse>
-    export type UpdateAuthorMutationVariables = {id: string;data: UpdateAuthorBody}
+    export type UpdateAuthorMutationVariables = {
+/** 著者ID */
+id: string;data: UpdateAuthorBody}
 
     /** @summary 著者を更新 */
 export const useUpdateAuthor = <TError = ErrorType<ErrorResponse>,
@@ -551,6 +579,7 @@ export const useUpdateAuthor = <TError = ErrorType<ErrorResponse>,
 
 /**
  * @summary 著者を削除
+ * @param id 著者ID
  */
 export const deleteAuthor = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<void> => {
 
@@ -599,7 +628,9 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type DeleteAuthorMutationResult = NonNullable<Awaited<ReturnType<typeof deleteAuthor>>>
 
     export type DeleteAuthorMutationError = ErrorType<ErrorResponse>
-    export type DeleteAuthorMutationVariables = {id: string}
+    export type DeleteAuthorMutationVariables = {
+/** 著者ID */
+id: string}
 
     /** @summary 著者を削除 */
 export const useDeleteAuthor = <TError = ErrorType<ErrorResponse>,
