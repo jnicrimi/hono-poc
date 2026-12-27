@@ -323,6 +323,7 @@ export const getShowBookUrl = (id: string,) => {
 
 /**
  * @summary 書籍を取得
+ * @param id 書籍ID
  */
 export const showBook = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<Book> => {
 
@@ -369,7 +370,10 @@ export type ShowBookQueryResult = NonNullable<Awaited<ReturnType<typeof showBook
 export type ShowBookQueryError = ErrorType<ErrorResponse>
 
 
-/** @summary 書籍を取得 */
+/**
+ * @summary 書籍を取得
+ * @param id 書籍ID
+ */
 export function useShowBook<TData = Awaited<ReturnType<typeof showBook>>, TError = ErrorType<ErrorResponse>>(
  id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof showBook>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -380,7 +384,10 @@ export function useShowBook<TData = Awaited<ReturnType<typeof showBook>>, TError
       >, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof showBook>>, TError> }
-/** @summary 書籍を取得 */
+/**
+ * @summary 書籍を取得
+ * @param id 書籍ID
+ */
 export function useShowBook<TData = Awaited<ReturnType<typeof showBook>>, TError = ErrorType<ErrorResponse>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof showBook>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -391,12 +398,18 @@ export function useShowBook<TData = Awaited<ReturnType<typeof showBook>>, TError
       >, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof showBook>>, TError> }
-/** @summary 書籍を取得 */
+/**
+ * @summary 書籍を取得
+ * @param id 書籍ID
+ */
 export function useShowBook<TData = Awaited<ReturnType<typeof showBook>>, TError = ErrorType<ErrorResponse>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof showBook>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof showBook>>, TError> }
-/** @summary 書籍を取得 */
+/**
+ * @summary 書籍を取得
+ * @param id 書籍ID
+ */
 export function useShowBook<TData = Awaited<ReturnType<typeof showBook>>, TError = ErrorType<ErrorResponse>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof showBook>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
@@ -436,22 +449,34 @@ export type ShowBookSuspenseQueryResult = NonNullable<Awaited<ReturnType<typeof 
 export type ShowBookSuspenseQueryError = ErrorType<ErrorResponse>
 
 
-/** @summary 書籍を取得 */
+/**
+ * @summary 書籍を取得
+ * @param id 書籍ID
+ */
 export function useShowBookSuspense<TData = Awaited<ReturnType<typeof showBook>>, TError = ErrorType<ErrorResponse>>(
  id: string, options: { query:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof showBook>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof showBook>>, TError> }
-/** @summary 書籍を取得 */
+/**
+ * @summary 書籍を取得
+ * @param id 書籍ID
+ */
 export function useShowBookSuspense<TData = Awaited<ReturnType<typeof showBook>>, TError = ErrorType<ErrorResponse>>(
  id: string, options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof showBook>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof showBook>>, TError> }
-/** @summary 書籍を取得 */
+/**
+ * @summary 書籍を取得
+ * @param id 書籍ID
+ */
 export function useShowBookSuspense<TData = Awaited<ReturnType<typeof showBook>>, TError = ErrorType<ErrorResponse>>(
  id: string, options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof showBook>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
   ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof showBook>>, TError> }
-/** @summary 書籍を取得 */
+/**
+ * @summary 書籍を取得
+ * @param id 書籍ID
+ */
 export function useShowBookSuspense<TData = Awaited<ReturnType<typeof showBook>>, TError = ErrorType<ErrorResponse>>(
  id: string, options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof showBook>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient
@@ -479,6 +504,7 @@ export const getUpdateBookUrl = (id: string,) => {
 
 /**
  * @summary 書籍を更新
+ * @param id 書籍ID
  */
 export const updateBook = async (id: string,
     updateBookBody: UpdateBookBody, options?: Parameters<typeof customFetch>[1]): Promise<Book> => {
@@ -528,7 +554,9 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type UpdateBookMutationResult = NonNullable<Awaited<ReturnType<typeof updateBook>>>
     export type UpdateBookMutationBody = UpdateBookBody
     export type UpdateBookMutationError = ErrorType<ErrorResponse>
-    export type UpdateBookMutationVariables = {id: string;data: UpdateBookBody}
+    export type UpdateBookMutationVariables = {
+/** 書籍ID */
+id: string;data: UpdateBookBody}
 
     /** @summary 書籍を更新 */
 export const useUpdateBook = <TError = ErrorType<ErrorResponse>,
@@ -551,6 +579,7 @@ export const useUpdateBook = <TError = ErrorType<ErrorResponse>,
 
 /**
  * @summary 書籍を削除
+ * @param id 書籍ID
  */
 export const deleteBook = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<void> => {
 
@@ -599,7 +628,9 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type DeleteBookMutationResult = NonNullable<Awaited<ReturnType<typeof deleteBook>>>
 
     export type DeleteBookMutationError = ErrorType<ErrorResponse>
-    export type DeleteBookMutationVariables = {id: string}
+    export type DeleteBookMutationVariables = {
+/** 書籍ID */
+id: string}
 
     /** @summary 書籍を削除 */
 export const useDeleteBook = <TError = ErrorType<ErrorResponse>,
