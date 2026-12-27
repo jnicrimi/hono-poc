@@ -7,7 +7,9 @@ pre-commit:
   parallel: true
   jobs:
     - name: betterleaks
-      run: betterleaks git --pre-commit --staged
+      run: >-
+        bash -o pipefail -c 'git diff --cached --no-ext-diff --no-textconv --no-color
+        --src-prefix=a/ --dst-prefix=b/ | betterleaks stdin --git-diff --config .betterleaks.toml --redact'
     - name: biome
       run: pnpm exec biome check --staged --no-errors-on-unmatched
     - name: knip
@@ -53,7 +55,7 @@ pre-push:
   parallel: true
   jobs:
     - name: betterleaks
-      run: betterleaks git --log-opts "origin/main..HEAD"
+      run: betterleaks git --revision "origin/main..HEAD" --config .betterleaks.toml --redact
     - name: test-unit
       run: pnpm --filter @hono-poc/api test:unit
     - name: test-api
