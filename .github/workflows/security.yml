@@ -25,4 +25,4 @@ jobs:
         with:
           install_args: betterleaks
       - name: Run betterleaks
-        run: betterleaks git --log-opts "origin/main..HEAD"
+        run: betterleaks git --revision "origin/main..HEAD" --config .betterleaks.toml --redact
